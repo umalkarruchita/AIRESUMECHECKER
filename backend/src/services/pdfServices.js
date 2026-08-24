@@ -1,0 +1,19 @@
+const fs = require("fs");
+const pdfParse = require("pdf-parse");
+
+async function extractTextFromPDF(filePath) {
+  try {
+    const dataBuffer = fs.readFileSync(filePath);
+
+    const data = await pdfParse(dataBuffer);
+
+    return data.text;
+  } catch (error) {
+    console.error("PDF extraction error:", error);
+    throw new Error("Failed to extract text from PDF");
+  }
+}
+
+module.exports = {
+  extractTextFromPDF,
+};
