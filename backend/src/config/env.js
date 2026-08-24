@@ -3,6 +3,9 @@ const dotenv = require("dotenv");
 // Load .env locally.
 // On Render, environment variables are provided automatically.
 dotenv.config();
+console.log("MONGO_URI available:", !!process.env.MONGO_URI);
+console.log("JWT_SECRET available:", !!process.env.JWT_SECRET);
+console.log("NODE_ENV:", process.env.NODE_ENV);
 
 const required = ["MONGO_URI", "JWT_SECRET"];
 
