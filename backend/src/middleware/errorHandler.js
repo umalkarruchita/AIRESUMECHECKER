@@ -1,8 +1,8 @@
 const env = require("../config/env");
-const APIError = require("../utils/APIError");
+const ApiError = require("../utils/ApiError");
 
 function notFoundHandler(req, res, next) {
-  next(APIError.notFound(`Route ${req.originalUrl} not found`));
+  next(ApiError.notFound(`Route ${req.originalUrl} not found`));
 }
 
 function errorHandler(err, req, res, next) {
